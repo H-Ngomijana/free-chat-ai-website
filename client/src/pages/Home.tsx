@@ -80,7 +80,7 @@ export default function Home() {
           </motion.div>
 
           <motion.h1 variants={itemVariants} className="mb-4">
-            AL <span className="neon-text">Box</span>
+            Free chat <span className="neon-text">AI</span>
           </motion.h1>
 
           <motion.p variants={itemVariants} className="text-xl md:text-2xl text-muted-foreground mb-8">
