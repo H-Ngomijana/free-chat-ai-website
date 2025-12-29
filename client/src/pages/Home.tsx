@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { Zap, Brain, MessageSquare, Github, Linkedin, Mail, ExternalLink } from "lucide-react";
+import { Zap, Brain, MessageSquare, Github, Linkedin, Mail, ExternalLink, Cpu, Sparkles } from "lucide-react";
+import { Link } from "wouter";
 
 /**
  * Design Philosophy: Futuristic Neon Dark Mode
@@ -37,14 +38,14 @@ export default function Home() {
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-background/80 backdrop-blur-md border-b border-border z-50">
         <div className="container flex items-center justify-between py-4">
-          <div className="flex items-center gap-2">
-            <img src="/images/ai-avatar.png" alt="Free Chat AI" className="w-10 h-10" />
-            <span className="text-xl font-bold neon-text">Free Chat AI</span>
-          </div>
+          <Link href="/" className="flex items-center gap-2 cursor-pointer">
+            <img src="/images/logo.png" alt="AL Box" className="w-10 h-10 rounded-full border border-accent neon-glow" />
+            <span className="text-xl font-bold neon-text">AL Box</span>
+          </Link>
           <div className="hidden md:flex gap-8">
-            <a href="#features" className="hover:text-accent transition">Features</a>
-            <a href="#about" className="hover:text-accent transition">About</a>
-            <a href="#vision" className="hover:text-accent transition">Vision</a>
+            <Link href="/features" className="hover:text-accent transition">Features</Link>
+            <Link href="/about" className="hover:text-accent transition">About</Link>
+            <Link href="/vision" className="hover:text-accent transition">Vision</Link>
             <a href="#contact" className="hover:text-accent transition">Contact</a>
           </div>
         </div>
@@ -72,54 +73,56 @@ export default function Home() {
         >
           <motion.div variants={itemVariants} className="mb-8">
             <img
-              src="/images/ai-avatar.png"
-              alt="Free Chat AI"
-              className="w-24 h-24 mx-auto mb-6 float-animation"
+              src="/images/logo.png"
+              alt="AL Box"
+              className="w-24 h-24 mx-auto mb-6 float-animation rounded-full border-2 border-accent neon-glow"
             />
           </motion.div>
 
           <motion.h1 variants={itemVariants} className="mb-4">
-            Free Chat <span className="neon-text">AI Box</span>
+            AL <span className="neon-text">Box</span>
           </motion.h1>
 
           <motion.p variants={itemVariants} className="text-xl md:text-2xl text-muted-foreground mb-8">
-            Your seamless AI companion. Smart, fast, and always ready.
+            Your seamless AI companion. Smart, fast, and always ready for the future.
           </motion.p>
 
           <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a href="https://smooth-ai-chat--huguesblessy.replit.app" target="_blank" rel="noopener noreferrer">
+            <a href="https://smooth-ai-chat--huguesblessy.replit.app/chat/7" target="_blank" rel="noopener noreferrer">
               <Button
                 size="lg"
                 className="bg-accent hover:bg-accent/90 text-accent-foreground neon-glow-hover px-8 py-6 text-lg font-semibold"
               >
-                Start Using AI <ExternalLink className="ml-2 w-5 h-5" />
+                Start using AL <ExternalLink className="ml-2 w-5 h-5" />
               </Button>
             </a>
-            <Button
-              size="lg"
-              variant="outline"
-              className="border-accent text-accent hover:bg-accent/10 px-8 py-6 text-lg font-semibold"
-            >
-              Learn More
-            </Button>
+            <Link href="/about">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-accent text-accent hover:bg-accent/10 px-8 py-6 text-lg font-semibold"
+              >
+                Learn More
+              </Button>
+            </Link>
           </motion.div>
 
           {/* Feature Pills */}
           <motion.div variants={itemVariants} className="flex flex-wrap gap-4 justify-center">
             <div className="px-4 py-2 bg-card border border-border rounded-full text-sm">
-              <span className="neon-text">✨</span> Smooth Conversations
+              <span className="neon-text">✨</span> Future Gen Intelligence
             </div>
             <div className="px-4 py-2 bg-card border border-border rounded-full text-sm">
-              <span className="neon-text">⚡</span> Powered by Copilot
+              <span className="neon-text">⚡</span> Neural Speed
             </div>
             <div className="px-4 py-2 bg-card border border-border rounded-full text-sm">
-              <span className="neon-text">🚀</span> Instant Responses
+              <span className="neon-text">🚀</span> Instant Evolution
             </div>
           </motion.div>
         </motion.div>
       </section>
 
-      {/* Features Section */}
+      {/* Features Preview Section */}
       <section id="features" className="py-20 bg-card/30 border-t border-border">
         <div className="container max-w-6xl mx-auto px-4">
           <motion.div
@@ -129,9 +132,9 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="mb-4">Powerful Features</h2>
+            <h2 className="mb-4">Futuristic Features</h2>
             <p className="text-lg text-muted-foreground">
-              Everything you need for intelligent conversations
+              Built with the next generation of AI technology
             </p>
           </motion.div>
 
@@ -144,19 +147,19 @@ export default function Home() {
           >
             {[
               {
-                icon: MessageSquare,
-                title: "Smart Conversations",
-                description: "Engage in natural, context-aware conversations with advanced AI understanding.",
+                icon: Cpu,
+                title: "Neural Core",
+                description: "Deep processing power for complex problem solving and creative thinking.",
               },
               {
-                icon: Brain,
-                title: "Intelligent Responses",
-                description: "Get accurate, thoughtful answers powered by cutting-edge language models.",
+                icon: Sparkles,
+                title: "Creative Engine",
+                description: "Generate stunning visuals and prose with unprecedented artistic flair.",
               },
               {
                 icon: Zap,
-                title: "Lightning Fast",
-                description: "Instant responses without delays. Experience seamless real-time interactions.",
+                title: "Warp Speed",
+                description: "Zero latency responses powered by our edge computing network.",
               },
             ].map((feature, idx) => (
               <motion.div key={idx} variants={itemVariants}>
@@ -168,104 +171,34 @@ export default function Home() {
               </motion.div>
             ))}
           </motion.div>
+          <div className="text-center mt-12">
+            <Link href="/features">
+              <Button variant="ghost" className="text-accent hover:text-accent/80">
+                View All Future Features →
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="py-20 border-t border-border">
-        <div className="container max-w-6xl mx-auto px-4">
-          <motion.div
-            className="text-center mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="mb-4">How It Works</h2>
-            <p className="text-lg text-muted-foreground">
-              Simple, intuitive, and powerful
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="grid md:grid-cols-4 gap-6"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            {[
-              { step: "1", title: "Ask", description: "Type your question or prompt" },
-              { step: "2", title: "Process", description: "AI analyzes your input" },
-              { step: "3", title: "Generate", description: "Smart response creation" },
-              { step: "4", title: "Deliver", description: "Instant answer received" },
-            ].map((item, idx) => (
-              <motion.div key={idx} variants={itemVariants} className="text-center">
-                <div className="w-16 h-16 bg-accent text-accent-foreground rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4 neon-glow">
-                  {item.step}
-                </div>
-                <h3 className="font-bold mb-2">{item.title}</h3>
-                <p className="text-sm text-muted-foreground">{item.description}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="py-20 bg-card/30 border-t border-border">
-        <div className="container max-w-4xl mx-auto px-4">
-          <motion.div
-            className="text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="mb-6">About Free Chat AI Box</h2>
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              Free Chat AI Box is a modern, accessible AI companion designed to make intelligent conversations available to everyone. Built with cutting-edge technology and a focus on user experience, we're committed to providing fast, accurate, and helpful AI interactions.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Our mission is to democratize AI technology, making it seamless and intuitive for users of all backgrounds. Whether you need quick answers, creative assistance, or technical support, Free Chat AI Box is here to help.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Vision Section */}
+      {/* Vision Preview Section */}
       <section id="vision" className="py-20 border-t border-border">
-        <div className="container max-w-4xl mx-auto px-4">
+        <div className="container max-w-4xl mx-auto px-4 text-center">
           <motion.div
-            className="text-center"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="mb-6">Our Vision</h2>
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              We envision a future where AI is not just a tool, but a trusted companion that understands context, respects privacy, and empowers users to achieve their goals. Our long-term vision includes continuous improvement in response quality, expanded capabilities, and a thriving community of users.
+            <h2 className="mb-6">The AL Vision</h2>
+            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
+              We're not just building a tool; we're crafting the future of human-AI synergy. Our vision is a world where everyone has a genius-level companion in their pocket.
             </p>
-            <div className="grid md:grid-cols-3 gap-6 mt-12">
-              {[
-                { title: "Continuous Improvement", description: "Constantly evolving AI models and features" },
-                { title: "Community-Driven", description: "Building with user feedback and collaboration" },
-                { title: "Ethical AI", description: "Responsible, transparent, and accessible technology" },
-              ].map((item, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.6, delay: idx * 0.1 }}
-                  viewport={{ once: true }}
-                  className="p-6 bg-card border border-border rounded-lg"
-                >
-                  <h3 className="font-bold mb-2 text-accent">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">{item.description}</p>
-                </motion.div>
-              ))}
-            </div>
+            <Link href="/vision">
+              <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground px-8 py-6 text-lg font-semibold neon-glow-hover">
+                Explore Our Vision
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </section>
@@ -280,22 +213,30 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="mb-12">Meet the Creator</h2>
+            <h2 className="mb-12">Meet the Visionary</h2>
             <Card className="bg-background border-border p-12 neon-glow max-w-md mx-auto">
               <div className="w-24 h-24 bg-gradient-to-br from-accent to-secondary rounded-full mx-auto mb-6" />
-              <h3 className="text-2xl font-bold mb-2">Ngomijana H</h3>
-              <p className="text-accent mb-4">Creator & Developer</p>
+              <h3 className="text-2xl font-bold mb-2">H-Ngomijana</h3>
+              <p className="text-accent mb-4">Creator & Architect</p>
               <p className="text-muted-foreground mb-8">
-                Passionate about building innovative AI solutions that make technology accessible and user-friendly.
+                Building the future of accessible AI. Dedicated to smooth, smart, and beautiful technology.
               </p>
               <div className="flex gap-4 justify-center">
+                <a
+                  href="https://github.com/H-Ngomijana"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent hover:text-accent/80 transition flex items-center gap-1"
+                >
+                  <Github className="w-4 h-4" /> <span>GitHub</span>
+                </a>
                 <a
                   href="https://instagram.com/ngomijana_"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent hover:text-accent/80 transition"
+                  className="text-accent hover:text-accent/80 transition flex items-center gap-1"
                 >
-                  <span className="text-sm">Instagram</span>
+                   <span>Instagram</span>
                 </a>
               </div>
             </Card>
@@ -314,51 +255,28 @@ export default function Home() {
             viewport={{ once: true }}
           >
             <h2 className="mb-12">Get in Touch</h2>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">
               {[
-                { icon: Mail, label: "Email", value: "Contact us" },
-                { icon: Github, label: "GitHub", value: "Follow us" },
-                { icon: Linkedin, label: "LinkedIn", value: "Connect" },
+                { icon: Mail, label: "Email", value: "huguesblessy@gmail.com", href: "mailto:huguesblessy@gmail.com" },
+                { icon: Github, label: "GitHub", value: "H-Ngomijana", href: "https://github.com/H-Ngomijana" },
               ].map((item, idx) => (
-                <motion.div
+                <motion.a
                   key={idx}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   initial={{ opacity: 0, scale: 0.9 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: idx * 0.1 }}
                   viewport={{ once: true }}
-                  className="p-6 bg-card border border-border rounded-lg hover:border-accent transition"
+                  className="p-8 bg-card border border-border rounded-xl hover:border-accent transition group"
                 >
-                  <item.icon className="w-8 h-8 text-accent mx-auto mb-4" />
+                  <item.icon className="w-10 h-10 text-accent mx-auto mb-4 group-hover:scale-110 transition" />
                   <h3 className="font-bold mb-2">{item.label}</h3>
-                  <p className="text-sm text-muted-foreground">{item.value}</p>
-                </motion.div>
+                  <p className="text-sm text-muted-foreground break-all">{item.value}</p>
+                </motion.a>
               ))}
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-accent/10 to-secondary/10 border-t border-border">
-        <div className="container max-w-4xl mx-auto px-4 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="mb-6">Ready to Experience AI?</h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              Start your journey with Free Chat AI Box today. It's free, fast, and always ready to help.
-            </p>
-            <a href="https://smooth-ai-chat--huguesblessy.replit.app" target="_blank" rel="noopener noreferrer">
-              <Button
-                size="lg"
-                className="bg-accent hover:bg-accent/90 text-accent-foreground neon-glow-hover px-8 py-6 text-lg font-semibold"
-              >
-                Start Using AI Now <ExternalLink className="ml-2 w-5 h-5" />
-              </Button>
-            </a>
           </motion.div>
         </div>
       </section>
@@ -370,7 +288,7 @@ export default function Home() {
             <div>
               <h4 className="font-bold mb-4">Product</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#features" className="hover:text-accent transition">Features</a></li>
+                <li><Link href="/features" className="hover:text-accent transition">Features</Link></li>
                 <li><a href="#" className="hover:text-accent transition">Pricing</a></li>
                 <li><a href="#" className="hover:text-accent transition">API</a></li>
               </ul>
@@ -378,8 +296,8 @@ export default function Home() {
             <div>
               <h4 className="font-bold mb-4">Company</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#about" className="hover:text-accent transition">About</a></li>
-                <li><a href="#vision" className="hover:text-accent transition">Vision</a></li>
+                <li><Link href="/about" className="hover:text-accent transition">About</Link></li>
+                <li><Link href="/vision" className="hover:text-accent transition">Vision</Link></li>
                 <li><a href="#" className="hover:text-accent transition">Blog</a></li>
               </ul>
             </div>
@@ -388,20 +306,18 @@ export default function Home() {
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><a href="#" className="hover:text-accent transition">Privacy</a></li>
                 <li><a href="#" className="hover:text-accent transition">Terms</a></li>
-                <li><a href="#" className="hover:text-accent transition">Contact</a></li>
               </ul>
             </div>
             <div>
               <h4 className="font-bold mb-4">Follow</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><a href="https://instagram.com/ngomijana_" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">Instagram</a></li>
-                <li><a href="#" className="hover:text-accent transition">Twitter</a></li>
-                <li><a href="#" className="hover:text-accent transition">GitHub</a></li>
+                <li><a href="https://github.com/H-Ngomijana" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition">GitHub</a></li>
               </ul>
             </div>
           </div>
           <div className="border-t border-border pt-8 text-center text-sm text-muted-foreground">
-            <p>&copy; 2025 Free Chat AI Box. All rights reserved. Built with passion by Ngomijana H.</p>
+            <p>&copy; 2025 AL Box. All rights reserved. Built with passion by H-Ngomijana.</p>
           </div>
         </div>
       </footer>
